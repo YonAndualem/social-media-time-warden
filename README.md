@@ -1,60 +1,57 @@
-# 🔖 Social Media Time Warden
+# Social Media Time Warden
 
-**Description:**  
-Social Media Time Warden is a productivity and digital wellbeing tool designed for individuals who want to take control of their social media usage. It tracks time spent on popular platforms (Twitter/X, Facebook, Instagram, TikTok, YouTube, Snapchat), enforces daily limits, and provides real-time interventions (popups, snooze, or auto-close) when limits are exceeded. The project is built for hackathon participants, productivity enthusiasts, and anyone seeking healthier digital habits.
+A browser extension and dashboard that track how long you spend on social media and step in when you reach your limit.
 
-**Why it matters:**  
-Social media overuse is a common challenge. By providing real-time feedback, analytics, and limit enforcement, this tool empowers users to make conscious choices about their online time, improving focus, wellbeing, and work-life balance.
+Built for the Postman Web Dev Challenge.
 
----
+## What it does
 
-## 🛠️ Tech Stack
+- **Tracks time** on X, Facebook, Instagram, TikTok, YouTube and Snapchat
+- **Daily limits** for each site, with a warning at 80%
+- **Steps in** at the limit with a popup: snooze for 5 minutes, close the tab or dismiss
+- **Dashboard** with today's usage and your limits
 
-- **Frontend:** Next.js (React, TypeScript, Tailwind CSS)
-- **Backend:** Node.js + Express (MCP Server)
-- **Database:** Supabase (PostgreSQL, Auth, RLS)
-- **Browser Extension:** Manifest V3 (Chrome/Edge), JavaScript/TypeScript
-- **APIs:** RESTful endpoints for usage, limits, and notifications
-- **Other:** Postman (API design/testing), Vercel (optional deployment), GitHub Actions (CI/CD)
+## How it's built
 
----
+| Part | Folder | Technology |
+|---|---|---|
+| Extension | `browser-extension` | Chrome Manifest V3, JavaScript |
+| Dashboard | `web-app` | Next.js, React, TypeScript, Tailwind CSS |
+| API | `mcp-server` | Node.js, Express, Supabase (PostgreSQL) |
 
-## 🧠 AI Integration Strategy
+## Run it locally
 
-### Code Generation
-- **IDE Copilot/CLI Agents:**  
-  - Scaffold React components, Express routes, and extension scripts using AI-powered code completion.
-  - Generate boilerplate for API endpoints, error handling, and data validation.
-  - Use AI to quickly create utility functions, hooks, and context providers.
+You need Node.js 18+ and Chrome or Edge.
 
-### Testing
-- **Unit & Integration Tests:**  
-  - Use AI prompts to generate Jest/React Testing Library tests for components and backend routes.
-  - Ask AI to create edge-case tests and suggest mocking strategies for Supabase and browser APIs.
-  - Review and refactor test coverage using AI-driven suggestions.
+```bash
+git clone https://github.com/YonAndualem/social-media-time-warden.git
+cd social-media-time-warden
+```
 
-### Documentation
-- **Docstrings & Inline Comments:**  
-  - Use AI to generate and maintain clear docstrings for all exported functions and classes.
-  - Prompt AI to summarize complex logic in comments, especially in extension scripts and backend validation.
-  - Maintain this README and all API docs with AI-generated summaries and usage examples.
+**API** (http://localhost:3001):
 
-### Context-Aware Techniques
-- **API Specs & File Trees:**  
-  - Feed OpenAPI/Postman collections into AI to generate client code, test suites, and usage docs.
-  - Use AI to analyze file trees and suggest refactors or modularization.
-  - Paste git diffs or PRs into AI chat for review, changelog generation, and merge conflict resolution.
+```bash
+cd mcp-server
+npm install
+cp .env.example .env    # add your Supabase details
+npm start
+```
 
----
+**Dashboard** (http://localhost:3000), in a second terminal:
 
-## 🚀 How to Use This Plan
+```bash
+cd web-app
+npm install
+npm run dev
+```
 
-- **Clone the repo and review this README for the project vision and workflow.**
-- **Leverage AI tools at every stage:**  
-  - For scaffolding, testing, and documentation, use your IDE’s Copilot or CLI agent.
-  - Regularly update documentation and code comments with AI assistance.
-  - Use AI to review and refactor as the project evolves.
+**Extension:** open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the `browser-extension` folder.
 
----
+## More
 
-**Let’s build a smarter, healthier relationship with social media—one line of code at a time!**
+- [Setup guide](SETUP.md)
+- [Database setup](docs/supabase-setup.md)
+- [API notes](docs/api-design.md)
+- [Testing the popups](POPUP_TESTING.md)
+
+[MIT License](LICENSE)

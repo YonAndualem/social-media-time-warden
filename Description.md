@@ -219,7 +219,7 @@ This project was built for the **Postman Web Dev Challenge Hackathon** and showc
 
 ## 🤝 Contributing
 
-We welcome contributions! Please see our [Contributing Guide](./CONTRIBUTING.md) for details.
+We welcome contributions!
 
 ## 📄 License
 
